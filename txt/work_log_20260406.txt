@@ -1,0 +1,66 @@
+FaceAI 项目执行日志
+日期: 2026-04-06
+工作目录: D:\New Project in D\FaceAI_Project
+
+一、任务目标
+1. 读取并核查项目数据结构。
+2. 使用 data/people 作为人物样板，对 NeedToIndex 全量图片做人脸识别。
+3. 按文件名顺序输出结果到 txt 目录。
+4. 根据用户要求切换为 GPU 运行。
+
+二、数据核查结果
+1. 有效项目数据(不含 .venv):
+   - JPG: 305 张
+   - NPZ: 1 个
+2. 人物样板目录: data/people
+   - 1: 5 张
+   - 2: 5 张
+   - 3: 6 张
+   - 4: 5 张
+   - 5: 5 张
+   - 6: 5 张
+3. 待识别目录: NeedToIndex
+   - 共 137 张 JPG
+4. NeedToIndex 与活动原图目录文件名一一对应。
+
+三、实现与脚本
+1. 新增批处理脚本:
+   - batch_recognize_needtoindex.py
+2. 核心流程:
+   - 从 data/people 提取人脸 embedding，按人ID建立特征中心。
+   - 遍历 NeedToIndex 按文件名排序识别。
+   - 采用余弦相似度匹配，阈值为 0.45。
+   - 每张图输出识别到的人ID及对应分数。
+3. 结果文件:
+   - txt/needtoindex_recognition_results.txt
+
+四、环境与依赖处理
+1. 配置 Python 虚拟环境: .venv (Python 3.11.9)
+2. 安装依赖:
+   - numpy
+   - opencv-python
+   - insightface
+   - onnxruntime / onnxruntime-gpu
+3. GPU 切换过程:
+   - 初次 GPU 运行失败，提示 CUDA Provider 依赖缺失。
+   - 卸载 CPU 版 onnxruntime，安装 onnxruntime-gpu。
+   - 安装 onnxruntime-gpu 的 CUDA/cuDNN 运行时依赖。
+   - 在脚本中加入:
+     a) 自动注入 site-packages/nvidia/**/bin 到 PATH
+     b) onnxruntime.preload_dlls() 预加载 DLL
+
+五、最终验证结果
+1. 终端日志已显示 provider:
+   - CUDAExecutionProvider
+   - CPUExecutionProvider
+2. 说明 GPU 已成功参与推理。
+3. 全量识别执行成功:
+   - Processed images: 137
+   - 输出文件已保存并更新。
+
+六、当前产出清单
+1. batch_recognize_needtoindex.py
+2. txt/needtoindex_recognition_results.txt
+3. txt/work_log_20260406.txt (本日志)
+
+日志结束

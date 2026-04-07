@@ -1,0 +1,10 @@
+Run time: 2026-04-07 19:05:33
+Processed images: 137
+Known faces recognized: 182
+Unknown face detections: 392
+Unique unknown IDs: 231
+No-face images: 2
+Result txt: D:\New Project in D\FaceAI_Project\txt\needtoindex_recognition_results.txt
+Annotated folder: D:\New Project in D\FaceAI_Project\NeedToIndex_Annotated
+Unknown crop folder: D:\New Project in D\FaceAI_Project\UnknownFaceCrops
+Unknown Excel: D:\New Project in D\FaceAI_Project\txt\unknown_faces_registry.xlsx

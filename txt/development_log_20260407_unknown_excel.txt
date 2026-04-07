@@ -1,0 +1,51 @@
+FaceAI 增量开发日志（未知人脸登记 Excel）
+日期: 2026-04-07
+
+一、目标
+在现有识别系统上新增：
+1) 未录入人脸自动编号 U0001...;
+2) 尽量复用同一未知编号（基于 embedding 相似度）;
+3) 未知人脸截图落地;
+4) 导出 Excel 台账（含图片锚定到单元格）;
+5) 保留原有已知人员识别与标注图输出。
+
+二、修改文件
+1) batch_recognize_needtoindex.py（主逻辑增量扩展）
+
+三、新增输出
+1) txt/unknown_faces_registry.xlsx
+2) UnknownFaceCrops/
+3) txt/run_log_unknown_excel.txt
+4) txt/needtoindex_recognition_results.txt（增加 U 编号与参数头）
+5) NeedToIndex_Annotated/（继续输出标注图）
+
+四、关键新增函数
+1) format_unknown_id(index): 生成 U0001 形式编号
+2) clamp_bbox(...): 裁剪框边界保护
+3) assign_unknown_id(...): 未知复用/新建逻辑
+4) export_unknown_registry_excel(...): Excel 生成与图片锚定
+
+五、当前参数
+1) MATCH_THRESHOLD = 0.45
+2) UNKNOWN_REUSE_THRESHOLD = 0.62
+3) MIN_DET_SCORE = 0.60
+4) MIN_FACE_SIDE = 45
+
+六、依赖
+1) openpyxl
+2) pillow
+
+安装命令：
+"d:/New Project in D/FaceAI_Project/.venv/Scripts/python.exe" -m pip install openpyxl pillow
+
+七、最近一次运行结果
+1) Processed images: 137
+2) Known faces recognized: 182
+3) Unknown face detections: 392
+4) Unique unknown IDs: 231
+5) No-face images: 2
+
+八、说明
+1) Excel 的图片通过 openpyxl 图片对象锚定到 B 列对应行（B2, B3...）
+2) 未知编号在本次批处理中全局连续分配并可跨图复用
+3) 如需更强复用，可提高 UNKNOWN_REUSE_THRESHOLD 以降低误合并风险
